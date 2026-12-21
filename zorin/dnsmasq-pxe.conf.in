@@ -1,0 +1,14 @@
+# Proxy-DHCP: the existing router still assigns IP addresses; dnsmasq only adds PXE boot info.
+port=0
+interface=@IFACE@
+bind-interfaces
+dhcp-range=@SUBNET@,proxy
+log-dhcp
+
+enable-tftp
+tftp-root=@TFTP_ROOT@
+
+# UEFI x86-64 clients (client-arch 7 and 9) get the signed shim, which loads grubx64.efi.
+pxe-prompt="Zorin PXE",1
+pxe-service=X86-64_EFI,"Zorin OS network install",bootx64.efi
+pxe-service=BC_EFI,"Zorin OS network install",bootx64.efi

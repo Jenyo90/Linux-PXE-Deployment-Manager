@@ -1,0 +1,18 @@
+# GRUB menu served over TFTP. @SERVER_IP@ and @NFS_ROOT@ are filled in by setup-pxe-server.sh.
+set timeout=10
+set default=0
+
+menuentry "Install Zorin OS (live, over NFS)" {
+    linux  /zorin/vmlinuz boot=casper netboot=nfs nfsroot=@SERVER_IP@:@NFS_ROOT@ ip=dhcp quiet splash ---
+    initrd /zorin/initrd
+}
+
+menuentry "Install Zorin OS (verbose boot, for troubleshooting)" {
+    linux  /zorin/vmlinuz boot=casper netboot=nfs nfsroot=@SERVER_IP@:@NFS_ROOT@ ip=dhcp debug ---
+    initrd /zorin/initrd
+}
+
+menuentry "Install Zorin OS (safe graphics)" {
+    linux  /zorin/vmlinuz boot=casper netboot=nfs nfsroot=@SERVER_IP@:@NFS_ROOT@ ip=dhcp nomodeset quiet splash ---
+    initrd /zorin/initrd
+}
